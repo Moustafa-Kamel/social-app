@@ -1,75 +1,143 @@
-# React + TypeScript + Vite
+# Route Posts — Social Media Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive social media web app built with **React 19 + TypeScript**. Users can register, share posts with images, interact with each other's content, follow people, and get notified — all backed by the Route Academy REST API.
 
-Currently, two official plugins are available:
+> Built as a project for the Route Academy Full Stack diploma.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** [social-app-tau-eosin.vercel.app](https://social-app-tau-eosin.vercel.app)
 
-## React Compiler
+## Screenshots
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Feed | Community |
+| :---: | :---: |
+| ![Feed](docs/feed.png) | ![Community](docs/community.png) |
 
-## Expanding the ESLint configuration
+| My Posts | Saved Posts |
+| :---: | :---: |
+| ![My Posts](docs/my-posts.png) | ![Saved Posts](docs/saved-posts.png) |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+| Profile | Notifications |
+| :---: | :---: |
+| ![Profile](docs/profile.png) | ![Notifications](docs/notifications.png) |
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+**Authentication**
+- Register and login forms with schema validation (React Hook Form + Zod)
+- Token-based auth with protected routes (signed-in only) and guest-only routes (login / register)
+- Session survives page refresh
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**Posts**
+- Home feed with infinite scroll (more posts load automatically as you scroll)
+- Create, edit and delete posts, with optional image upload
+- Like, bookmark (Saved page) and share posts
+- Emoji picker and image lightbox
+- Post details page
 
+**Comments**
+- Comments and nested replies, with "load more" pagination
+
+**Social**
+- User profiles with their posts
+- Follow suggestions and follow / unfollow
+- Notifications page with infinite scroll and an unread badge in the navbar (refreshes every 30 seconds)
+- Community page (all posts) and My Posts page
+
+**Account**
+- Change password from the settings page
+
+**UI**
+- Fully responsive layout (mobile, tablet, desktop)
+- Loading states, toast notifications and error handling for every request
+
+## Tech Stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | React 19, TypeScript, Vite |
+| Routing | React Router (`createBrowserRouter`, nested layouts) |
+| Server state | TanStack Query (queries, mutations, cache invalidation, infinite loading) |
+| HTTP | Axios instance with a request interceptor that attaches the token |
+| Forms and validation | React Hook Form, Zod |
+| Styling and UI | Tailwind CSS 4, HeroUI |
+| Extras | React Hot Toast, date-fns, emoji-picker-react, yet-another-react-lightbox |
+
+## Getting Started
+
+**Prerequisites:** Node.js 20 or newer.
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Moustafa-Kamel/social-app.git
+cd social-app
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The app reads the API address from an environment variable. The repository already includes `.env.development` and `.env.production` with the public API URL:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```env
+VITE_BASE_URL=https://route-posts.routemisr.com
 ```
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check with `tsc` and create a production build |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Project Structure
+
+The code is organized by feature, so everything related to one part of the app lives together.
+
+```text
+src/
+├── app/
+│   ├── providers/      # Auth context and React Query provider
+│   └── router/         # Route definitions, ProtectedRoute, AuthProtected
+├── features/
+│   ├── auth/           # Login and register: forms, schemas, API calls
+│   ├── posts/          # Feed, create post, post card, hooks
+│   ├── comments/       # Comments and replies
+│   ├── notifications/
+│   ├── profile/
+│   └── users/          # Follow suggestions, change password
+├── pages/              # One component per route
+├── Components/         # Shared layout (navbar, sidebar) and UI pieces
+├── lib/axios.ts        # Axios instance and interceptor
+└── utils/              # Helpers (error messages, time formatting, ...)
+```
+
+Each feature follows the same pattern: `*.api.ts` (requests) → `*.hooks.ts` (React Query) → `components/` (UI) → `*.types.ts` (TypeScript types).
+
+## Deployment
+
+Deployed on **Vercel**. Because this is a single-page app, `vercel.json` rewrites every path to `index.html` so that direct links and page refreshes work:
+
+```json
+{
+  "rewrites": [{ "source": "/(.*)", "destination": "/" }]
+}
+```
+
+## Roadmap
+
+- Automatic logout when the session token expires (401 handling in the Axios interceptor)
+- Route-level code splitting with `React.lazy` to reduce the initial bundle size
+- Unit and integration tests
+
+## API
+
+This project uses the Route Academy Posts API: <https://route-posts.routemisr.com>
+
+## Author
+
+**Moustafa Kamel**
+[LinkedIn](https://www.linkedin.com/in/moustafa-kamel-b9558a350/) · [GitHub](https://github.com/Moustafa-Kamel)

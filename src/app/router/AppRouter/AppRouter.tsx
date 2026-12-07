@@ -11,7 +11,6 @@ import Community from "../../../pages/community/Community";
 import MyPosts from "../../../pages/myPosts/MyPosts";
 import Saved from "../../../pages/saved/Saved";
 import MainLayout from "../../../Components/layout/mainLayout/MainLayout";
-// import SuggestedFriends from "../../../features/users/components/SuggestedFriends";
 import Suggestions from "../../../pages/suggestions/Suggestions";
 import NotificationsPage from "../../../pages/NotificationsPage/NotificationsPage";
 import Profile from "../../../pages/Profile/Profile";

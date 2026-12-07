@@ -3,6 +3,7 @@ import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
 export default function PostMedia({ image }: { image?: string }) {
+  
   const [open, setOpen] = useState(false);
 
   if (!image) return null;
